@@ -17,11 +17,19 @@ sh tests/breakout.sh
 python3 tests/python_osc.py
 sh fuzz/run.sh smoke
 CXX="${FUZZ_CXX:-clang++}" sh fuzz/run.sh campaign
+sh bench/sweep.sh > "$d/sweep.csv"
+cut -d, -f1-4,6 "$d/sweep.csv" > "$d/actual"
+cut -d, -f1-4,6 bench/sweep.csv > "$d/expected"
+diff -u "$d/expected" "$d/actual"
 sh embedded/verify.sh
 python3 embedded/measure.py > "$d/elf.csv"
 diff -u embedded/results.csv "$d/elf.csv"
 python3 embedded/measure.py --wasm > "$d/wasm.csv"
 diff -u embedded/wasm.csv "$d/wasm.csv"
+python3 embedded/measure.py --transfers > "$d/transfers.csv"
+diff -u embedded/transfers.csv "$d/transfers.csv"
+python3 embedded/measure.py --transfers --wasm > "$d/transfers_wasm.csv"
+diff -u embedded/transfers_wasm.csv "$d/transfers_wasm.csv"
 NO_PROXY=127.0.0.1,::1 python3 -m unittest -v hosted.test_hosted
 python3 examples/loopback.py --export "$d/mixer.json"
 cmp "$d/mixer.json" examples/mixer.json
