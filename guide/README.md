@@ -58,13 +58,14 @@ python3 guide/check.py --html build/book
 
 Choose a new destination each time you render. Open `build/book/index.html`.
 The source appendix and [MIT license](../LICENSE) travel with the book.
-Links to measurements, integrations and headers open GRIN's `extract/grin`
-branch. For a permanent link to the source of a specific build, set
-`GRIN_SOURCE_URL` to the repository's blob URL at the desired commit.
+Links to files outside the book point to the checked-out GRIN commit on
+GitHub. When rendering from a source archive or without Git, the links
+point to `main`. To use a specific revision or a fork, set
+`GRIN_SOURCE_URL` to its GitHub blob URL before rendering.
 
 ```sh
-GRIN_SOURCE_URL="https://github.com/tap/grin-osc/blob/$(git rev-parse HEAD)" \
-    python3 guide/check.py --html build/pinned-book
+GRIN_SOURCE_URL="https://github.com/tap/grin-osc/blob/main" \
+    python3 guide/check.py --html build/book-main
 ```
 
 ## Edit a chapter

@@ -22,7 +22,24 @@ SNIPPET = re.compile(
 )
 TRANSCRIPT = re.compile(r"^<!-- stdout: (\w+) -->\n```text\n(.*?)^```$", re.M | re.S)
 LINK = re.compile(r"(\[[^]]+\]\()([^\s)]+)(\))")
-URL = os.getenv("GRIN_SOURCE_URL", "https://github.com/tap/grin-osc/blob/extract/grin").rstrip("/")
+
+
+def source_url():
+    override = os.getenv("GRIN_SOURCE_URL", "").strip().rstrip("/")
+    if override:
+        return override
+
+    # A source archive can be unpacked inside an unrelated Git checkout.
+    revision = "main"
+    if (ROOT / ".git").exists():
+        try:
+            revision = subprocess.check_output(
+                ["git", "rev-parse", "--verify", "HEAD"], cwd=ROOT,
+                stderr=subprocess.DEVNULL, text=True,
+            ).strip()
+        except (OSError, subprocess.CalledProcessError):
+            pass
+    return f"https://github.com/tap/grin-osc/blob/{revision}"
 
 
 def require(test, message):
@@ -130,6 +147,7 @@ def render(directory):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         shutil.copy(BOOK / "book.toml", work)
+        url = source_url()
         staged = work / "src"
         code = staged / "code"
         code.mkdir(parents=True)
@@ -159,7 +177,7 @@ def render(directory):
                 if target.is_relative_to(SRC):
                     address = Path(os.path.relpath(target, page.parent)).as_posix()
                 else:
-                    address = f"{URL}/{target.relative_to(ROOT).as_posix()}"
+                    address = f"{url}/{target.relative_to(ROOT).as_posix()}"
                 return before + address + link[len(link.partition("#")[0]):] + after
 
             text = LINK.sub(relink, read(page))

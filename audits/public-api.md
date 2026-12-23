@@ -71,7 +71,9 @@ slip interior_splits=19 required_bytes=20
 
 The script also runs the [periodic conversion oracle](probes/periodic.cpp).
 The [release driver](../tests/release.sh) includes this check. For compile
-failures, the [battery](../tests/battery.sh) uses the parent warning lists.
+failures, the [battery](../tests/battery.sh) uses GRIN's
+[local GCC warning settings](../tools/warnings/gcc.txt) and
+[additional library checks](../tools/warnings/gcc-library.txt).
 
 ## High priority
 
