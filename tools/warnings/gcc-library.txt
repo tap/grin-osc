@@ -1,0 +1,2 @@
+# GCC, compiled library only. Limit the stack frame of each function.
+-Wstack-usage=512
