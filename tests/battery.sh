@@ -1,0 +1,27 @@
+#!/bin/sh
+# Copyright 2026 Timothy Place
+set -eu
+cd "$(dirname "$0")/.."
+d=$(mktemp -d)
+trap 'rm -rf "$d"' EXIT
+cxx=${CXX:-g++}
+flags="-Iinclude -fno-exceptions -fno-rtti -Werror -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Warith-conversion -Wdouble-promotion -Wfloat-equal -Wold-style-cast -Wuseless-cast -Wcast-align=strict -Wcast-qual -Wundef -Wnull-dereference -Wformat=2 -Wimplicit-fallthrough -Wswitch-enum -Wduplicated-cond -Wduplicated-branches -Wlogical-op -Wmissing-declarations -Wredundant-decls -Wzero-as-null-pointer-constant -Wextra-semi -Wvla"
+library=-Wstack-usage=512
+suite() {
+    opts="$flags $*"
+    for src in src/*.cpp; do
+        "$cxx" $opts $library -c "$src" -o "$d/$(basename "$src" .cpp).o"
+    done
+    for test in foundation osc interface events framing control; do
+        "$cxx" $opts "tests/$test.cpp" "$d"/*.o -o "$d/run"
+        "$d/run"
+    done
+    echo "Passed $*"
+}
+for std in 17 20 23; do
+    for level in 0 1; do
+        suite -std=c++$std -O2 -DGRIN_AUDIT=$level
+    done
+done
+library=
+suite -std=c++17 -O1 -g -no-pie -fsanitize=address,undefined -fno-sanitize-recover=all
