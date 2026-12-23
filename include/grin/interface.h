@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #ifndef GRIN_INTERFACE_H
 #define GRIN_INTERFACE_H
 #include <array>

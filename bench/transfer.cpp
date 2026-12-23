@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #include "grin/foundation.h"
 
 // The probes consume or emit exactly four contiguous words. Failure is atomic.

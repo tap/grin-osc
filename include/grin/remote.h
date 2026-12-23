@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #ifndef GRIN_REMOTE_H
 #define GRIN_REMOTE_H
 #include "grin/session.h"

@@ -1,8 +1,11 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # GRIN · feasibility record, 22 December 2026
 
-Run from the repository root with absolute paths. The full driver
+These are historical design experiments. For the current library's
+measurements, see the [performance report](../../../../bench/README.md).
+Run the experiments from the GRIN root with absolute paths. The full driver
 requires Linux, GCC, GNU binutils, Python 3, Matplotlib, loopback and a checkout
 of [OscTap at 7645f75](https://github.com/tap/OscTap/tree/7645f752f707060adcf535af9da6034395dfda24).
 

@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 """Optional trial for the prepared /gain probe. No board or cycle budget."""
 import argparse
 import csv

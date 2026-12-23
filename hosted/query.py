@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 """Optional OSCQuery adapter. A fixed catalogue, live values and explicit authorization."""
 import asyncio
 from contextlib import asynccontextmanager

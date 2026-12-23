@@ -9,8 +9,13 @@ kernelspec:
   language: python
 ---
 
+<!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
+
 # GRIN · What does another endpoint cost?
 
+This notebook records the pre-implementation experiments. Follow the
+[reproduction instructions](README.md) for the full study.
 Run beside scale.csv after scale.py. Reproduce the original probe with
 run.sh before comparing compilers. These are host observations. The three
 algorithms accept the same fixed-width family. A binary table remains useful

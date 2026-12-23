@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 """Optional asyncio transports. Supply one GRIN C ABI image and one event loop."""
 
 import asyncio

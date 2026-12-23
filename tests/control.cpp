@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #include "grin/control.h"
 
 #define CHECK(test)                                                                                                    \

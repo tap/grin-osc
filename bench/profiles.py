@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 """Run the P0-P7 host probes with GCC and GNU binutils, writing CSV to stdout."""
 import csv
 import os

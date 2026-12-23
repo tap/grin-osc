@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 // Independent checks of the first OSC timing sketch.
 #include "../surface.h"
 #include <cassert>

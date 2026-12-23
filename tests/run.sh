@@ -1,13 +1,14 @@
 #!/bin/sh
 # Copyright 2026 Timothy Place
-# Direct GCC checks use the same warnings as the compiled library.
+# SPDX-License-Identifier: MIT
+# Direct GCC checks use the warning lists in tools/warnings.
 set -eu
 cd "$(dirname "$0")/.."
 d=$(mktemp -d)
 trap 'rm -rf "$d"' EXIT
 cxx=${CXX:-g++}
-warnings="-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Warith-conversion -Wdouble-promotion -Wfloat-equal -Wold-style-cast -Wuseless-cast -Wcast-align=strict -Wcast-qual -Wundef -Wnull-dereference -Wformat=2 -Wimplicit-fallthrough -Wswitch-enum -Wduplicated-cond -Wduplicated-branches -Wlogical-op -Wmissing-declarations -Wredundant-decls -Wzero-as-null-pointer-constant -Wextra-semi -Wvla"
-library=-Wstack-usage=512
+warnings=$(sed 's/#.*//' tools/warnings/gcc.txt)
+library=$(sed 's/#.*//' tools/warnings/gcc-library.txt)
 flags="-Iinclude -fno-exceptions -fno-rtti -O2 -Werror $warnings"
 for std in 17 20 23; do
     for level in 0 1; do

@@ -1,4 +1,5 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # GRIN implementation evidence · 23 December 2026
 
@@ -6,9 +7,8 @@
 [Decision register](docs/design/osc/decisions.md) ·
 [Design review ledger](docs/audits/grin-response.md)
 
-The design through S3 is accepted. GRIN is an implementation candidate. Keep the host limits active and leave deployment and release open.
-The evidence below covers local runs. GitHub Actions and physical board
-reports are separate sources.
+GRIN is a provisional implementation under the [MIT License](LICENSE).
+Keep the host limits active. Deployment and release remain open.
 
 ## What was exercised
 
@@ -21,7 +21,7 @@ reports are separate sources.
 | S10–11 | [Event windows](tests/events.cpp) | All 128 partitions of eight frames preserve paired updates and tie order. Live synchronization and deadlines require separate verification. |
 | S12 | [Embedded links](embedded/verify.sh) | CDC, UART, SPI, lwIP-style buffer chains and shared memory tested with host drivers. DMA, cache behavior and interrupts require boards. |
 | S13 and S15 | [Hosted tests](hosted/test_hosted.py) | Ten tests including IPv4/IPv6, DNS-SD, backpressure, independent HTTP peers and WebSocket subscriptions. Scalar OSCQuery subset. Loopback only. |
-| S16 | [ABI](tests/capi.c), [generation](bindings/README.md) | C, TypeScript and Kotlin consumers passed. Rust syntax checked. Native Rust execution remains unverified here. |
+| S16 | [ABI](tests/capi.c), [generation](bindings/README.md) | C, TypeScript and Kotlin consumers passed. Rust syntax checked. A standalone Linux test invokes rustc where installed. Native Rust execution remains unverified here. |
 | S17 | [Controller and serial test](devices/README.md), [Pico test](devices/pico/README.md) | Kotlin/JVM through a real TCP socket and pseudo-terminal to the board host passed. Android SDK, Pi 5 and Pico 2 W still need separate hardware runs. |
 | S18 | [Isolated builds](tests/breakout.sh), [P0–P8](bench/README.md) | Both package consumers link. Source pair is reproducible. Costs include [55 input cases](bench/sweep.md) and a [matched P8 baseline](bench/hosted.md). Hardware cycles, full stack bounds and release decisions are outstanding. |
 
@@ -114,11 +114,10 @@ original 25 design findings remain traceable in the design ledger.
 | Resources | Enforce only approved configurations. Neither emulated instructions nor average lookup time establishes a live deadline. |
 | Export | Version 1 readable and writable float declarations. [Negative fixtures](bindings/check.py) detect semantic changes despite equal wire signatures. |
 
-**O103 recommendation.** The installed-consumer checks support preparing
-an independent repository before board qualification. Leave hardware
-verification as a separate delivery gate.
+**O103.** GRIN owns the portable library, optional adapters, devices,
+bindings, tests and book. Package 0.1.0 is provisional. Pin an exact commit
+while evaluating the C++ interface.
 
-**O104.** Licensing remains a maintainer decision. No separate license
-is granted here. No third-party implementation is vendored. Keep test
-comparators and external toolchains outside the product. Do not release
-until ownership, licensing and the outstanding delivery gates are resolved.
+**O104.** The maintainer selected MIT on 23 December 2026.
+The [decisions](docs/design/osc/decisions.md#licensing-and-provenance)
+cover distribution and contributions. Third-party terms remain separate.

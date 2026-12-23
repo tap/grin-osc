@@ -1,5 +1,6 @@
 #!/bin/sh
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 # Run the public header checks and executable regressions with NDEBUG.
 set -eu
 cd "$(dirname "$0")/../.."

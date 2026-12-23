@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 fun main() {
     val sender = GrinWriter { path, value -> path == "/channel/1/gain" && value == -6f }
     check(Mixer.set_channel_1_gain(sender, -6f))

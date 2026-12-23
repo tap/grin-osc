@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 # Build inside GRIN or against an installed CMake package.
 cmake_minimum_required(VERSION 3.25)
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
@@ -16,7 +17,7 @@ foreach(program IN LISTS programs)
     target_link_libraries(${target} PRIVATE grin::grin)
     set_target_properties(${target} PROPERTIES OUTPUT_NAME ${program})
     if(COMMAND grin_build_flags)
-        grin_build_flags(${target} test)
+        grin_build_flags(${target})
     endif()
     if(GRIN_BUILD_TESTS)
         add_test(NAME ${target} COMMAND ${target})

@@ -1,0 +1,9 @@
+/build/
+/build-*/
+/install/
+/.waf-*/
+/.lock-waf*
+/.venv/
+__pycache__/
+*.py[cod]
+/guide/book/

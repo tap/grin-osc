@@ -1,4 +1,5 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # The cost of one gain change
 
@@ -39,7 +40,7 @@ probe takes an unaligned destination and checks its length.
 | Hand-written single message | 60 | 16 | 81 |
 | Prepared message | 60 | 16 | 81 |
 
-To reproduce these figures from `grin/`, use the
+To reproduce these figures from the GRIN root, use the
 [pinned measurement tools](../../../embedded/README.md#reproduction)
 and run the following commands in that Python environment.
 

@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #include "grin/foundation.h"
 #if GRIN_AUDIT && defined(_MSC_VER)
 #include <intrin.h>

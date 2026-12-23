@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 // Demonstration engine. All transport state lives in the caller.
 #include <new>
 

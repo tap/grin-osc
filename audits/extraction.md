@@ -1,25 +1,23 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
-# Standalone build rehearsal
+# Standalone GRIN checks
 
-On 23 December 2026 the library built and installed in a fresh directory.
-The distribution review covers O15, O103 and O104. On x86-64 Linux with
-GCC 14.2 the release build with the C boundary passed 28 tests at each
-check level, and the installed package passed all 13 tutorial checks.
-Standalone waf passed 26 at audit level. Both Pico host tests and all ten
-hosted loopback tests passed.
+The direct GCC tests use [local warning settings](../tools/warnings).
+The Pico host resolves its source directory from the script path.
+Run the hosted benchmark with `python3 -B -m bench.hosted` and check book
+links with `python3 -B guide/check.py`. The [portable checks](../tests/portable.sh)
+and [SDK builds](../tests/sdk.sh) can be run separately.
 
-## Four packaging checks
+## Results and limits
 
-- Check that a clean checkout has the warning settings for direct GCC builds.
-- Build the Pico host from a directory with an arbitrary name.
-- Run the hosted benchmark from the repository root.
-- Validate the introduction and both scheduling chapters against local examples.
+On x86-64 Linux with GCC 14.2 and CMake 3.31.6, both check levels
+passed 28 tests each with the C API and book. Standalone waf passed
+26 tests at audit level.
 
-## Remaining work
-
-Review the license and notices before distribution. Test an installed
-CMake package from an independent project and keep the C++ interface
-provisional. Separate portable tests from checks that require an SDK.
-The [delivery gates](../docs/design/osc/delivery.md) still apply to live
-audio, embedded budgets and physical boards.
+Both OscTap and python-osc passed 1,024 interoperability cases. The
+hosted suite passed ten tests. The P8 run checked 909 HTTP responses
+and six discovery cases. The portable, generated-code and book checks
+exercise their own outputs. These results do not certify a board, an
+Android application, live audio deadlines or a release. See the
+[acceptance record](../ACCEPTANCE.md) for the remaining evidence.

@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #include "grin/foundation.h"
 #if defined(GRIN_NEGATIVE)
 static_assert(grin::field_extent<0x7ffffffdU>::padded > 0U);

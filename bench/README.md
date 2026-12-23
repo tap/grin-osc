@@ -1,4 +1,5 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # GRIN cost experiments
 
@@ -11,7 +12,7 @@ newer and the [optional hosted dependencies](../hosted/README.md) for P8.
 
 ```sh
 python3 -B bench/profiles.py > /tmp/profiles.csv
-python3 -B -m grin.bench.hosted > /tmp/hosted.csv
+python3 -B -m bench.hosted > /tmp/hosted.csv
 ```
 
 The first script checks identical output checksums across 62 builds and

@@ -1,5 +1,6 @@
 #!/bin/sh
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 # Use Linux GCC and GNU binutils. The comparison directory is read-only.
 set -eu
 old=$(cd "${1:?Path to the GRIN checkout before the API fixes}" && pwd)

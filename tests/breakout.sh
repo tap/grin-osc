@@ -1,5 +1,6 @@
 #!/bin/sh
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 # Run in an isolated checkout. Never installs to the system prefix.
 set -eu
 cd "$(dirname "$0")/.."
@@ -7,7 +8,7 @@ checkout=$PWD
 d=$(mktemp -d)
 trap 'rm -rf "$d"' EXIT
 mkdir "$d/grin" "$d/user"
-cp -R CMakeLists.txt wscript include src tests capi tools "$d/grin"
+cp -R CMakeLists.txt LICENSE wscript include src tests capi tools bindings "$d/grin"
 cd "$d/grin"
 python3 tools/amalgamate.py "$d/a"
 python3 tools/amalgamate.py "$d/b"
@@ -29,7 +30,7 @@ BODY
 cat > "$d/user/CMakeLists.txt" <<'BODY'
 cmake_minimum_required(VERSION 3.25)
 project(consumer LANGUAGES C CXX)
-find_package(grin CONFIG REQUIRED)
+find_package(grin 0.1.0 EXACT CONFIG REQUIRED)
 add_executable(consumer main.cpp)
 target_link_libraries(consumer PRIVATE grin::grin)
 add_executable(c_consumer capi.c)
@@ -40,6 +41,7 @@ cmake -S . -B "$d/build" -DGRIN_BUILD_C_API=ON -DGRIN_BUILD_TUTORIAL=OFF -DCMAKE
 cmake --build "$d/build" --parallel 3
 ctest --test-dir "$d/build" --output-on-failure
 cmake --install "$d/build"
+cmp LICENSE "$d/install/share/licenses/grin/LICENSE"
 cmake -S "$d/user" -B "$d/use" -DCMAKE_PREFIX_PATH="$d/install"
 cmake --build "$d/use"
 "$d/use/consumer"

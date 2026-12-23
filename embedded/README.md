@@ -1,4 +1,5 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # Embedded GRIN links and measurements
 
@@ -122,11 +123,11 @@ ASan/UBSan build and a TSan build. When LeakSanitizer cannot run under
 tracing, set `ASAN_OPTIONS=detect_leaks=0` as in the recorded local runs.
 
 ```sh
-sh grin/embedded/verify.sh
+sh embedded/verify.sh
 python3 -m venv /tmp/grin-measure
 /tmp/grin-measure/bin/python -m pip install ziglang==0.13.0 pyelftools==0.32 unicorn==2.1.4
-/tmp/grin-measure/bin/python grin/embedded/measure.py > /tmp/grin-results.csv
-diff -u grin/embedded/results.csv /tmp/grin-results.csv
+/tmp/grin-measure/bin/python embedded/measure.py > /tmp/grin-results.csv
+diff -u embedded/results.csv /tmp/grin-results.csv
 ```
 
 [The CSV](results.csv) and [probe](probe.cpp) belong to the same source
@@ -165,7 +166,7 @@ oversized allocation, writable storage, unresolved symbols and a helper.
 No automatic ceiling or embedded acceptance is implied.
 
 ```sh
-python3 grin/embedded/check_budget.py --trial /tmp/grin-results.csv --self-test
+python3 embedded/check_budget.py --trial /tmp/grin-results.csv --self-test
 ```
 
 GNU Arm, RP2350 hardware, interrupts, physical buses, USB and network
@@ -178,8 +179,8 @@ Use the same Python dependencies and Node.js on PATH. Run separately from
 the ELF probes.
 
 ```sh
-/tmp/grin-measure/bin/python grin/embedded/measure.py --wasm > /tmp/grin-wasm.csv
-diff -u grin/embedded/wasm.csv /tmp/grin-wasm.csv
+/tmp/grin-measure/bin/python embedded/measure.py --wasm > /tmp/grin-wasm.csv
+diff -u embedded/wasm.csv /tmp/grin-wasm.csv
 ```
 
 The [Wasm runner](wasm.mjs) instantiates 14 freestanding Wasm32 modules,
@@ -209,10 +210,10 @@ surround both spans. In every executed case a one-byte shortage leaves
 both spans unchanged. Compare the two builds from the repository root.
 
 ```sh
-/tmp/grin-measure/bin/python grin/embedded/measure.py --transfers > /tmp/transfers.csv
-diff -u grin/embedded/transfers.csv /tmp/transfers.csv
-/tmp/grin-measure/bin/python grin/embedded/measure.py --transfers --wasm > /tmp/transfers_wasm.csv
-diff -u grin/embedded/transfers_wasm.csv /tmp/transfers_wasm.csv
+/tmp/grin-measure/bin/python embedded/measure.py --transfers > /tmp/transfers.csv
+diff -u embedded/transfers.csv /tmp/transfers.csv
+/tmp/grin-measure/bin/python embedded/measure.py --transfers --wasm > /tmp/transfers_wasm.csv
+diff -u embedded/transfers_wasm.csv /tmp/transfers_wasm.csv
 ```
 
 Each cell gives linked text bytes for one write, four writes and four

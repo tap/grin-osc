@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #ifndef GRIN_FLOAT_WRITER_H
 #define GRIN_FLOAT_WRITER_H
 #include <float.h>

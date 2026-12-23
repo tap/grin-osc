@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 // Inspect one dynamically supplied gain value. No other code uses the rack.
 #include "grin/space.h"
 

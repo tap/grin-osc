@@ -1,5 +1,6 @@
 #!/bin/sh
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 # The native CTest leg uses the checked-in module. check.py separately regenerates it.
 set -eu
 cd "$(dirname "$0")"

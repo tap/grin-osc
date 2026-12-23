@@ -1,4 +1,5 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # When two controls must move together
 
@@ -18,7 +19,7 @@ OSC bundle and give the receiver responsibility for that rule.
 
 The [example](../../../tutorial/transaction.cpp) measures the encoded
 length and tests the receiver with two different change budgets.
-From `grin/` run the compiled program.
+From the GRIN root, run the compiled program.
 
 ```sh
 ./build/tutorial/transaction

@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #ifndef GRIN_FOUNDATION_H
 #define GRIN_FOUNDATION_H
 

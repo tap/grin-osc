@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #ifndef GRIN_CAPI_H
 #define GRIN_CAPI_H
 #include <stddef.h>

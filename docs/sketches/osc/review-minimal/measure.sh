@@ -1,5 +1,6 @@
 #!/bin/sh
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 set -eu
 cd "$(dirname "$0")"
 d=$(mktemp -d)

@@ -1,5 +1,6 @@
 #!/bin/sh
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 # GNU ELF tools. Link-only probe entry, never executed as a bare program.
 set -eu
 cd "$(dirname "$0")/.."

@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 """Optional DNS-SD on one explicitly selected interface."""
 import asyncio
 from contextlib import asynccontextmanager

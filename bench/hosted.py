@@ -1,5 +1,6 @@
 # Copyright 2026 Timothy Place
-"""P8. Run from the checkout with python3 -B -m grin.bench.hosted."""
+# SPDX-License-Identifier: MIT
+"""P8. Run from the checkout with python3 -B -m bench.hosted."""
 import asyncio
 from contextlib import asynccontextmanager
 import csv
@@ -15,9 +16,9 @@ from yarl import URL
 from zeroconf import IPVersion, ServiceInfo, ServiceStateChange
 from zeroconf.asyncio import AsyncServiceBrowser, AsyncZeroconf
 
-from grin.hosted.transport import Codec
-from grin.hosted.query import Catalogue, Client, Server
-from grin.hosted.discovery import advertise, browse
+from hosted.transport import Codec
+from hosted.query import Catalogue, Client, Server
+from hosted.discovery import advertise, browse
 
 BASE = Path(__file__).resolve().parents[1]
 HOST = "127.0.0.1"

@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 """Two clean exports, semantic mutations and independent consumers."""
 import argparse
 from copy import deepcopy

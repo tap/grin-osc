@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 // Integer remainders at exact powers of two give a reference independent of fmod.
 #include <cmath>
 #include <cstdio>

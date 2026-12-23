@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 """Break one contract at a time. Require the named assertion to trip."""
 import os
 from pathlib import Path

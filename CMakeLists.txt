@@ -1,6 +1,8 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 cmake_minimum_required(VERSION 3.25)
-project(grin LANGUAGES CXX)
+# Provisional package version. Wire and C ABI versions are independent.
+project(grin VERSION 0.1.0 LANGUAGES CXX)
 
 option(GRIN_BUILD_TESTS "Build GRIN's host contract checks" ${PROJECT_IS_TOP_LEVEL})
 option(GRIN_BUILD_TUTORIAL "Build the GRIN tutorial and Guide examples" ${GRIN_BUILD_TESTS})
@@ -35,7 +37,7 @@ if(GRIN_BUILD_TESTS)
     foreach(component interface events framing control schema session stress space remote transaction adapt lookup)
         grin_test(${component} ${component})
     endforeach()
-    if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT CMAKE_CROSSCOMPILING AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/bindings/rust.sh")
+    if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT CMAKE_CROSSCOMPILING)
         find_program(GRIN_RUSTC rustc)
         if(GRIN_RUSTC)
             add_test(NAME grin_rust COMMAND sh "${CMAKE_CURRENT_SOURCE_DIR}/bindings/rust.sh" "${GRIN_RUSTC}")
@@ -62,7 +64,13 @@ if(GRIN_BUILD_C_API)
     endif()
 endif()
 
+# Leave installation to the parent when GRIN is embedded via add_subdirectory.
 if(PROJECT_IS_TOP_LEVEL)
+    include(CMakePackageConfigHelpers)
+    write_basic_package_version_file("${CMAKE_CURRENT_BINARY_DIR}/grinConfigVersion.cmake"
+        VERSION "${PROJECT_VERSION}" COMPATIBILITY ExactVersion)
+    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/grinConfigVersion.cmake" DESTINATION lib/cmake/grin)
+    install(FILES LICENSE DESTINATION share/licenses/grin)
     install(TARGETS grin EXPORT grinTargets ARCHIVE DESTINATION lib)
     install(DIRECTORY include/grin DESTINATION include)
     if(GRIN_BUILD_C_API)

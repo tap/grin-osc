@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #ifndef GRIN_ADAPT_H
 #define GRIN_ADAPT_H
 #include <cmath>

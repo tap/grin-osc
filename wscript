@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 """Standalone GRIN waf build."""
 from waflib.Tools import waf_unit_test
 

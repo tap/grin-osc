@@ -1,3 +1,6 @@
+<!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
+
 # Summary
 
 [GRIN Reflects Interfaces Natively](about.md)

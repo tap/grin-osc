@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 // Narrow direct oracles and the general implementation share one hosted harness.
 #include <chrono>
 #include <cstdio>

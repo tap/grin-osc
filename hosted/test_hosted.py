@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 """Run from the GRIN root with python3 -B -m unittest hosted.test_hosted."""
 import asyncio
 import json

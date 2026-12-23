@@ -1,12 +1,13 @@
 #!/bin/sh
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 set -eu
 cd "$(dirname "$0")/.."
 d=$(mktemp -d)
 trap 'rm -rf "$d"' EXIT
 cxx=${CXX:-g++}
-flags="-Iinclude -fno-exceptions -fno-rtti -Werror -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Warith-conversion -Wdouble-promotion -Wfloat-equal -Wold-style-cast -Wuseless-cast -Wcast-align=strict -Wcast-qual -Wundef -Wnull-dereference -Wformat=2 -Wimplicit-fallthrough -Wswitch-enum -Wduplicated-cond -Wduplicated-branches -Wlogical-op -Wmissing-declarations -Wredundant-decls -Wzero-as-null-pointer-constant -Wextra-semi -Wvla"
-library=-Wstack-usage=512
+flags="-Iinclude -fno-exceptions -fno-rtti -Werror $(sed 's/#.*//' tools/warnings/gcc.txt)"
+library=$(sed 's/#.*//' tools/warnings/gcc-library.txt)
 suite() {
     opts="$flags $*"
     for src in src/*.cpp; do

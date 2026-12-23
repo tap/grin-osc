@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #include "grin/foundation.h"
 extern "C" bool probe(grin::byte*, std::size_t, grin::word) noexcept;
 

@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 // Exactly one method, trusted writable storage, runtime length and binary32 input.
 #if defined(WITH_ENDPOINT)
 #include "../surface.h"

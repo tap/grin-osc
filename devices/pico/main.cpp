@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 // USB CDC only. No text output on the wire.
 #include "device.h"
 #include "pico/cyw43_arch.h"

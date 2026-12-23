@@ -1,4 +1,5 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # GRIN · maintainer decision register
 
@@ -26,7 +27,7 @@ not select its winner or attest implementation.
 | O12 | Prohibit dynamic allocation in the core. |
 | O13 | Require bounded work, caller-provided storage and measurable code and memory costs on embedded targets. |
 | O14 | Investigate shared event machinery with MIDI and preserve its contract. |
-| O15 | Defer the repository decision until measured breakout. |
+| O15 | Resolve repository ownership after measured breakout. See O103. |
 | O16 | Provide a declarative control language over a separately usable protocol. |
 
 ## Interfaces
@@ -144,8 +145,8 @@ not select its winner or attest implementation.
 | O100 | Use independent evidence-based reviews, dispositions and re-review significant revisions. |
 | O101 | Separate source, ABI, wire, semantic, behavioral, resource and export compatibility. |
 | O102 | Check CMake, waf and direct builds for equivalent behavior and forbidden dependencies. |
-| O103 | Study breakout against public interfaces before choosing ownership. |
-| O104 | Keep provenance explicit and licensing pending maintainer approval. |
+| O103 | Maintain GRIN in its own repository after the public-interface trial. DSP consumers own their adapters and pin the GRIN revision. |
+| O104 | Adopt the MIT License for GRIN. See [O104a–i](#licensing-and-provenance). |
 | O105 | Deliver S0–S18 incrementally through separately verified PRs. |
 | O106 | Define scope boundaries and require measured justification for additions. |
 
@@ -164,3 +165,20 @@ only. The individual verification obligations remain with their delivery stages.
 | O110 | Require established semantic compatibility for automatic writable binding. Indeterminate cases need migration or explicit application policy. Raw OSC stays independent. |
 | O111 | Retain minimal baselines for representative workloads. Compare linked helpers and measure incremental cost. Require a reason for overhead and avoid an arbitrary zero-overhead threshold. |
 | O112 | Begin S4 and establish initial target budgets there. Obtain maintainer approval of numerical ceilings before accepting S4. This refines O92 and moves the budget gate from S3 to S4. |
+
+## Licensing and provenance
+
+The maintainer approved these decisions on 23 December 2026, selecting MIT
+for O104a. They apply to GRIN.
+
+| Decision | Implementation |
+|---|---|
+| O104a | Use the unmodified [MIT License](../../../LICENSE) for GRIN's first-party library. |
+| O104b | Apply MIT to examples and tutorial programs. |
+| O104c | Apply MIT to Getting Started and the Guide, including code excerpts. |
+| O104d | Identify the GRIN template in generated bindings. The caller retains the rights to its input catalogue. |
+| O104e | Contributors retain copyright and submit contributions under MIT. |
+| O104f | Track origins and carry applicable notices in the [provenance record](../../../PROVENANCE.md). |
+| O104g | Ship the full notice with source, CMake installations, amalgamations and generated template output. |
+| O104h | Review dependencies separately before distributing optional hosted, Android or Pico artifacts. |
+| O104i | Use one first-party license. Revisit dual licensing only for a concrete requirement. |

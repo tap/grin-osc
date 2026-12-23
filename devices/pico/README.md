@@ -1,4 +1,5 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # Pico 2 W USB CDC smoke application
 
@@ -9,14 +10,14 @@ connection counter provide no authentication. Keep diagnostics off this port.
 ## Linux host
 
 ```sh
-cmake -S grin/devices/pico -B build-board -DGRIN_AUDIT=ON
+cmake -S devices/pico -B build-board -DGRIN_AUDIT=ON
 cmake --build build-board
 ctest --test-dir build-board --output-on-failure
 ```
 
 For the bridge's pseudo-terminal test build the raw stdin/stdout application
-with `sh grin/devices/pico/build.sh /tmp/grin-pico`. Run the independent
-transcript with `python3 grin/devices/pico/smoke.py /tmp/grin-pico`.
+with `sh devices/pico/build.sh /tmp/grin-pico`. Run the independent
+transcript with `python3 devices/pico/smoke.py /tmp/grin-pico`.
 It covers escaped nonces, partial and oversized frames, duplicate and
 conflicting writes, range rejection and retained values after reconnect.
 The separate C++ test exercises local panel, filter, mute, indicator and
@@ -28,7 +29,7 @@ With a local Pico SDK including submodules, its toolchain installed and
 PICO_SDK_PATH set in the environment, configure a separate build tree.
 
 ```sh
-cmake -S grin/devices/pico -B build-pico -DGRIN_PICO_FIRMWARE=ON
+cmake -S devices/pico -B build-pico -DGRIN_PICO_FIRMWARE=ON
 cmake --build build-pico --target grin_pico
 ```
 

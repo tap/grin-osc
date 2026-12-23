@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 // One axis per series. Each row measures a batch, including its result checks.
 #include <array>
 #include <chrono>

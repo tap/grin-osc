@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 // Same public probe ABI, dynamic inputs and observable failure in both images.
 #include "grin/foundation.h"
 

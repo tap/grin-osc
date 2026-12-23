@@ -1,5 +1,6 @@
 #!/bin/sh
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 set -eu
 out=${1:?absolute path to output program}
 cd "$(dirname "$0")/../.."

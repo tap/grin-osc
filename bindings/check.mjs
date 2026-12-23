@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 import assert from "node:assert/strict";
 import {set_channel_1_gain, set_channel_1_pan} from "./mixer.ts";
 

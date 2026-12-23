@@ -1,12 +1,15 @@
 #!/bin/sh
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 set -eu
 cd "$(dirname "$0")/.."
 d=$(mktemp -d)
 trap 'rm -rf "$d"' EXIT
 cxx=${CXX:-g++}
 opts="-fno-exceptions -fno-rtti -pthread -Wall -Wextra -Wpedantic -Werror -Iinclude"
-opts="$opts -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Warith-conversion -Wdouble-promotion -Wfloat-equal -Wold-style-cast -Wuseless-cast -Wcast-align=strict -Wcast-qual -Wundef -Wnull-dereference -Wformat=2 -Wimplicit-fallthrough -Wswitch-enum -Wduplicated-cond -Wduplicated-branches -Wlogical-op -Wmissing-declarations -Wredundant-decls -Wzero-as-null-pointer-constant -Wextra-semi -Wvla"
+if [ -f tools/warnings/gcc.txt ]; then
+    opts="$opts $(sed 's/#.*//' tools/warnings/gcc.txt)"
+fi
 sources="src/foundation.cpp src/framing.cpp src/osc.cpp embedded/check.cpp"
 python3 embedded/cobs.py
 for standard in 17 20 23; do

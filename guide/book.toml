@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 [book]
 title = "GRIN · Getting Started and Guide"
 authors = ["Timothy Place and the GRIN contributors"]

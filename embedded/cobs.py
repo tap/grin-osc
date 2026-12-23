@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 """O70 capacity experiment. No firmware dependency or protocol negotiation."""
 import struct
 

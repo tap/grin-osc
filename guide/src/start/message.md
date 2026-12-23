@@ -1,4 +1,5 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # Your first message
 
@@ -10,8 +11,9 @@ the instrument. They agree on an address and the meaning of a float.
 
 ## Build and run
 
-Start in the directory containing GRIN's own `CMakeLists.txt`. Stay here for
-the rest of the book. Use CMake 3.25 or newer and a C++17 compiler.
+Start at the root of the GRIN checkout, where you will find
+`CMakeLists.txt`. Stay here for the rest of the book. Use CMake 3.25
+or newer and a C++17 compiler.
 
 ```sh
 cmake -S . -B build -DGRIN_BUILD_TUTORIAL=ON -DGRIN_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release

@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #include "grin/session.h"
 #define CHECK(x)                                                                                                       \
     do {                                                                                                               \

@@ -1,5 +1,6 @@
 #!/bin/sh
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 # Build an unsigned local test APK with the installed platform tools.
 set -eu
 : "${ANDROID_HOME:?Set ANDROID_HOME to an installed SDK}"

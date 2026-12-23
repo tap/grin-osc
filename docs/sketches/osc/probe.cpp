@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #include "delivery.h"
 using namespace sketch;
 constexpr auto gain = define<float>("/gain");

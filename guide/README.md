@@ -1,4 +1,5 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # GRIN · Getting Started and Guide
 
@@ -23,8 +24,8 @@ then follows a compiled solution. You can go straight to
 
 ## Build and listen
 
-Run these commands from the directory containing GRIN's CMakeLists.txt.
-Choose a fresh filename for the audio. The example overwrites it.
+Run these commands from the root of the GRIN checkout. Choose a fresh
+filename for the audio. The example overwrites it.
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGRIN_BUILD_TESTS=ON -DGRIN_BUILD_TUTORIAL=ON
@@ -56,9 +57,15 @@ python3 guide/check.py --html build/book
 ```
 
 Choose a new destination each time you render. Open `build/book/index.html`.
-The source appendix travels with the book. Links to measurements, integrations
-and headers open the OSC branch. Set `GRIN_SOURCE_URL` to another base URL
-for the GRIN directory when rendering from a different revision.
+The source appendix and [MIT license](../LICENSE) travel with the book.
+Links to measurements, integrations and headers open GRIN's `extract/grin`
+branch. For a permanent link to the source of a specific build, set
+`GRIN_SOURCE_URL` to the repository's blob URL at the desired commit.
+
+```sh
+GRIN_SOURCE_URL="https://github.com/tap/grin-osc/blob/$(git rev-parse HEAD)" \
+    python3 guide/check.py --html build/pinned-book
+```
 
 ## Edit a chapter
 

@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #ifndef GRIN_SESSION_H
 #define GRIN_SESSION_H
 #include "grin/schema.h"

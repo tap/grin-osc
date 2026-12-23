@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #ifndef GRIN_PREPARED_H
 #define GRIN_PREPARED_H
 #include "grin/literal.h"

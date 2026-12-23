@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 """Hosted model. Real loopback sockets, simulated peers and serial link."""
 import socket, struct
 

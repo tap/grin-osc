@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 // Exercise the six public API dispositions from a standalone client.
 #include <cstdio>
 #include <cstdlib>

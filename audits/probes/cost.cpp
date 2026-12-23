@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 // Compile the same translation unit against both revisions. No timers or board claims.
 #if defined(PROBE_PERIODIC)
 #include "grin/adapt.h"

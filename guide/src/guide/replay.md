@@ -1,4 +1,5 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # What if the reply gets lost?
 
@@ -22,8 +23,8 @@ separately for the current value if that is what the display needs.
 ## What it costs on the target
 
 The [example](../../../tutorial/replay.cpp) gives the controller one
-pending slot and the host one record. Run it from `grin/` after configuring
-the tutorial build.
+pending slot and the host one record. Run it from the GRIN root after
+configuring the tutorial build.
 
 ```sh
 cmake --build build

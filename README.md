@@ -1,4 +1,5 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # GRIN Reflects Interfaces Natively
 
@@ -14,9 +15,29 @@ choices. [Build the examples and the book](guide/README.md) or read the
 [public API audit](audits/public-api.md) and [ergonomics review](audits/ergonomics.md)
 for migration guidance and measured alternatives.
 
-This implementation follows [O107–O112](docs/design/osc/decisions.md#post-audit-acceptance).
-See the [acceptance report](ACCEPTANCE.md) for the standalone checks
-and remaining packaging and licensing work.
+## Build the examples
+
+From the root of a GRIN checkout, use a C++17 compiler and CMake 3.25 or newer.
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGRIN_BUILD_C_API=ON
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+./build/tutorial/conversation
+```
+
+The controller reads the synth's gain, sets it to 0.5 and checks the new
+revision. Both ends run in memory without an audio driver or a network.
+The [book](guide/README.md) explains how to listen to the change.
+
+## Package and license
+
+The provisional CMake package version is **0.1.0**. Pin the Git revision
+for reproducible builds. No release is tagged. The C ABI and exported
+catalogue each have their own version. See [compatibility](ACCEPTANCE.md#compatibility-and-release-decisions).
+
+GRIN's first-party code, examples and documentation use the [MIT License](LICENSE).
+See [provenance](PROVENANCE.md) and the [design](docs/design/osc.md).
 
 [Implementation and acceptance](ACCEPTANCE.md) · [Performance](bench/README.md) ·
 [Hosted adapters](hosted/README.md) · [Embedded links](embedded/README.md) ·
@@ -69,23 +90,30 @@ or retained pointers beyond the caller's cursors and views. The only configurati
 here is the compile-time check level. Each operation has constant work. A whole
 processing deadline still requires target measurements.
 
-## Build and verify
-
-From the repository root on Linux with GCC, run the following checks.
+## Install or embed GRIN
 
 ```sh
-sh tests/run.sh
-cmake -S . -B build-grin -DGRIN_AUDIT=ON
-cmake --build build-grin
-ctest --test-dir build-grin --output-on-failure
+cmake --install build --prefix "$PWD/install"
 ```
 
-The shell runner includes compile-fail, link-fail, ASan/UBSan and linked size
-checks. In a traced sandbox use ASAN_OPTIONS=detect_leaks=0 when LeakSanitizer
-cannot run. The CMake test executable checks runtime contracts with NDEBUG too.
-For a standalone consumer add_subdirectory(grin) and link grin::grin. Or compile
-the required src/*.cpp files with include/ on the search path. Use -fno-exceptions and
--fno-rtti and the same GRIN_AUDIT value (0 or 1) throughout the image.
+Set `CMAKE_PREFIX_PATH` to that prefix when configuring your project.
+The following example assumes an existing CMake target named `controller`.
+
+```cmake
+find_package(grin 0.1.0 EXACT CONFIG REQUIRED)
+target_link_libraries(controller PRIVATE grin::grin)
+```
+
+Use `grin::grin_c` for the optional C API. Alternatively, use
+`add_subdirectory(path/to/grin-osc)` or compile the required files in
+`src/` directly with `include/` on the search path. For direct builds
+use `-fno-exceptions -fno-rtti` and one `GRIN_AUDIT` value throughout.
+See [standalone packaging](#standalone-packaging) for the two-file form.
+
+On Linux with GCC, `sh tests/run.sh` checks cursor behavior, incorrect
+usage, link failures, sanitizers and linked sizes. `sh tests/portable.sh`
+also checks all components, the installed package, generated sources,
+book, measurements and simulated device links. See [contributing](CONTRIBUTING.md).
 
 ## Linked cost and host budgets
 
@@ -135,10 +163,9 @@ Values are bytes under the same host conditions as the one-word test.
 In the non-LTO host build the transfer probe reports 64 stack bytes and
 the called cursor function reports eight. Use 72 as a conservative sum for
 this call path, excluding the caller. Confirm call graphs on each target.
-The Linux GNU Arm boundary CTest configuration also registers link-only
-grin_size tests for Cortex-M0, M4, M33 and M55 using a software float ABI.
-These probe images are separate from the audio firmware. GNU Arm results and
-hardware timings remain outstanding. Only the x86-64 host ceilings are approved.
+The GNU Arm probes cover Cortex-M0, M4, M33 and M55 with a software float
+ABI. They link test images without modifying any device firmware. Only the
+x86-64 host ceilings are approved.
 
 ## Packet-only API · S5 and S6
 
@@ -383,7 +410,8 @@ Export version 1 is experimental and covers this float profile only.
 An isolated copy of this directory builds with CMake and with waf 2.1.4
 using configure build --checks=audit --alltests. With the book, CMake passed 28
 checks with the C boundary enabled and waf passed 26 checks.
-Release packaging and cross-platform certification remain open.
+The direct tests use this repository's [warning settings](tools/warnings).
+Optional SDK builds and physical target qualification are separate steps.
 
 ## Composite methods
 

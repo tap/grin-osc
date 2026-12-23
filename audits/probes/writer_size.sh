@@ -1,5 +1,6 @@
 #!/bin/sh
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 # GNU ELF on Linux. Inspect the linked image without running its probe entry point.
 set -eu
 cd "$(dirname "$0")/../.."

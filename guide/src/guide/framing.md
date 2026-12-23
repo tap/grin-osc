@@ -1,4 +1,5 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # A packet across three writes
 
@@ -32,7 +33,7 @@ costs are outside the measurement.
 
 To reproduce the row, activate the
 [pinned Python environment](../../../embedded/README.md#reproduction)
-and run from `grin/`.
+and run from the GRIN root.
 
 ```sh
 python3 embedded/measure.py > /tmp/grin-serial.csv

@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 """Execute the code cells without installing a publishing stack."""
 import os, pathlib, re
 os.chdir(pathlib.Path(__file__).parent)

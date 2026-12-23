@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 """Finite oracle comparisons. Host-only algorithms, not firmware."""
 import heapq, itertools, re, bisect, collections
 

@@ -1,4 +1,5 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # Bounded GRIN fuzz targets
 
@@ -17,14 +18,14 @@ state local, and abort on any violated invariant even under NDEBUG.
 
 The smoke driver runs the 12 [seed vectors](smoke.cpp), their nonempty
 prefixes, two size boundaries and 40,000 deterministic mutations and random
-inputs per target. Run from the parent repository root with GCC or Clang.
+inputs per target. Run from the GRIN root with GCC or Clang.
 The campaign option requires a Clang installation with libFuzzer. Both
 modes use ASan and UBSan. The campaign build supplies libFuzzer's required
 entry-point spelling with a preprocessor alias.
 
 ```sh
-sh grin/fuzz/run.sh smoke
-CXX=clang++ sh grin/fuzz/run.sh campaign
+sh fuzz/run.sh smoke
+CXX=clang++ sh fuzz/run.sh campaign
 ```
 
 An alternative Linux x86-64 campaign uses the Zig 0.13.0 Clang driver to
@@ -35,7 +36,7 @@ needs it. Reproduce with Python 3.12 and a compatible binary wheel.
 ```sh
 d=$(mktemp -d)
 python3 -m pip install --only-binary=:all: --target "$d" ziglang==0.13.0 atheris==3.1.0
-ZIG="$d/ziglang/zig" FUZZ_RUNTIME="$d/asan_with_fuzzer.so" sh grin/fuzz/run.sh zig
+ZIG="$d/ziglang/zig" FUZZ_RUNTIME="$d/asan_with_fuzzer.so" sh fuzz/run.sh zig
 ```
 
 The runner places its temporary corpus and binaries in a fresh directory.

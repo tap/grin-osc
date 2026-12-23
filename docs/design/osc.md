@@ -1,4 +1,5 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # GRIN Reflects Interfaces Natively
 
@@ -10,7 +11,7 @@ policy questions. Verification of each finding remains a stage gate.
 GRIN is a fresh implementation of OSC
 and a language for describing controllable systems. A single declaration can
 serve both sides of a conversation. A packet-only caller needs neither role.
-This proposal leaves production code and contracts unchanged.
+See the [public API](../../README.md) and [Guide](../../guide/src/SUMMARY.md) for current usage.
 
 | Start here | Purpose |
 |---|---|

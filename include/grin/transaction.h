@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #ifndef GRIN_TRANSACTION_H
 #define GRIN_TRANSACTION_H
 #include "grin/control.h"

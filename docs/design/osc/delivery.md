@@ -1,4 +1,5 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # GRIN · acceptance and delivery
 
@@ -30,7 +31,7 @@ implementation with embedded verification open. S4 acceptance remains pending.
 | S15 | O29, O79–80, O110 | Browse and advertise, export and consume OSCQuery with an independent peer. Exercise loss and reconnection. |
 | S16 | O84–85, O101 | C ABI, reproducible export and bindings. Detect semantic breaks despite identical signatures. |
 | S17 | O86 | Simulate the reference application and replace one participant at a time. Require agreement with the simulated trace. |
-| S18 | O15, O89–106 | Breakout and packaging study. Build solely against public interfaces, compare dependency closure and costs, then seek repository and licensing decisions. |
+| S18 | O15, O89–106 | Breakout and packaging study. Build solely against public interfaces, compare dependency closure and costs, then apply the ownership and licensing decisions in O103–O104. |
 
 ### Workloads and regression rules
 
@@ -95,7 +96,7 @@ Maintain separate release reports for C++ source, C ABI, wire, interface,
 behavior, resource ceilings and export schema. A compatible wire change can
 still require semantic migration. Preserve the authorship and provenance of
 independent implementations, public examples and test-only comparators.
-No OscTap source is vendored. Licensing remains pending. Keep the breakout
+No OscTap source is vendored. GRIN uses MIT under [O104](decisions.md#licensing-and-provenance). Keep the breakout
 trial reversible. The protocol and interface build without DSP, hosted
 adapters are optional and each application uses public contracts only.
 

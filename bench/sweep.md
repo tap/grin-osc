@@ -1,10 +1,11 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # Scaling the wire, catalogue and schedule
 
 [Source](sweep.cpp) · [Raw samples](sweep.csv) · [Linked baselines](README.md)
 
-Run `sh grin/bench/sweep.sh > /tmp/sweep.csv` on Linux. The recorded host
+Run `sh bench/sweep.sh > /tmp/sweep.csv` on Linux. The recorded host
 used x86-64 GCC 14.2.0, C++17, -Os, boundary checks and separate compiled
 sources with no LTO, exceptions or RTTI. The harness warms each of 55
 configurations once, then times five batches and checks the same rolling

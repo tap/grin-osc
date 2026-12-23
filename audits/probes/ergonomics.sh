@@ -1,5 +1,6 @@
 #!/bin/sh
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 # Compare all spellings to the same in-process sender on Linux with GNU binutils.
 set -eu
 cd "$(dirname "$0")/../.."

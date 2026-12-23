@@ -1,4 +1,5 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # Which channels hear a message?
 
@@ -37,10 +38,10 @@ What if the sender needs only one channel? A [separate experiment](../../../audi
 linked just the writer for channel 1. With 1, 16 and 128 declared gains,
 both the explicit path and the derived writer used 1,191 bytes of code and
 143 bytes of read-only data on this host. The receiver still needs its
-catalogue for lookup. Run `sh audits/probes/writer_size.sh` from `grin/`.
+catalogue for lookup. Run `sh audits/probes/writer_size.sh` from the GRIN root.
 
-Reproduce the lookup experiments from `grin/` with GCC, GNU binutils and
-Python 3.11 or newer.
+Reproduce the lookup experiments from the GRIN root with GCC, GNU binutils
+and Python 3.11 or newer.
 
 ```sh
 python3 -B bench/profiles.py > /tmp/grin-profiles.csv

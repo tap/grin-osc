@@ -1,4 +1,5 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # GRIN public API audit
 
@@ -176,6 +177,8 @@ budgets. Retry the original bytes within the remote deadline.
 
 The [framing control](../include/grin/framing.h) still checks every internal
 split of an escaped SLIP frame. [Package isolation](../tests/breakout.sh)
-builds C and C++ consumers and all twelve book programs. The full release
-driver still requires optional SDKs and pinned external references.
+builds C and C++ consumers and all twelve book programs. Run the
+[portable checks](../tests/portable.sh) from the GRIN checkout. The
+[release driver](../tests/release.sh) adds pinned external references
+and [SDK builds](../tests/sdk.sh).
 See the [acceptance report](../ACCEPTANCE.md) for deployment limits.

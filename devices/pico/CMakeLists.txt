@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 cmake_minimum_required(VERSION 3.25)
 option(GRIN_PICO_FIRMWARE "Build USB CDC firmware with the Raspberry Pi Pico SDK" OFF)
 if(GRIN_PICO_FIRMWARE)
@@ -23,10 +24,10 @@ else()
     enable_testing()
     add_executable(grin_pico_host host.cpp)
     target_link_libraries(grin_pico_host PRIVATE grin::grin)
-    grin_build_flags(grin_pico_host test)
+    grin_build_flags(grin_pico_host)
     add_executable(grin_pico_test test.cpp)
     target_link_libraries(grin_pico_test PRIVATE grin::grin)
-    grin_build_flags(grin_pico_test test)
+    grin_build_flags(grin_pico_test)
     add_test(NAME grin_pico_device COMMAND grin_pico_test)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
     add_test(NAME grin_pico_serial COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/smoke.py" "$<TARGET_FILE:grin_pico_host>")

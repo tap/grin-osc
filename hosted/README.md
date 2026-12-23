@@ -1,4 +1,5 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # Hosted GRIN transport and OSCQuery
 
@@ -11,8 +12,8 @@ Run on Linux with GCC, IPv4 and IPv6 loopback, and multicast enabled.
 
 ```sh
 python3 -m venv /tmp/grin-host
-/tmp/grin-host/bin/python -m pip install -r grin/hosted/test-requirements.txt
-NO_PROXY=127.0.0.1,::1 /tmp/grin-host/bin/python -B -m unittest -v grin.hosted.test_hosted
+/tmp/grin-host/bin/python -m pip install -r hosted/test-requirements.txt
+NO_PROXY=127.0.0.1,::1 /tmp/grin-host/bin/python -B -m unittest -v hosted.test_hosted
 ```
 
 The suite uses two separate DNS-SD participants on the loopback interface.

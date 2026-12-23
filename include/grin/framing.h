@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #ifndef GRIN_FRAMING_H
 #define GRIN_FRAMING_H
 #include "grin/osc.h"

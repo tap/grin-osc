@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #include "harness.h"
 
 extern "C" int grin_fuzz_input(const std::uint8_t* data, std::size_t n) {

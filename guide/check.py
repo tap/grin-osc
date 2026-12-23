@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 """Check the GRIN book against its programs. Optionally render a standalone copy."""
 import argparse
 import math
@@ -140,6 +141,10 @@ def render(directory):
                     f"# {file.name}\n\n```cpp\n{body}```\n", encoding="utf-8")
                 appendix.append(f"- [{file.name}](code/{file.name}.md)")
 
+        (staged / "license.md").write_text("# License\n\n" + read(ROOT / "LICENSE"),
+                                           encoding="utf-8")
+        appendix.extend(["", "# License", "", "- [MIT License](license.md)"])
+
         for page in SRC.rglob("*.md"):
             out = staged / page.relative_to(SRC)
             out.parent.mkdir(parents=True, exist_ok=True)
@@ -159,9 +164,14 @@ def render(directory):
 
             text = LINK.sub(relink, read(page))
             if page.name == "SUMMARY.md":
+                # mdBook 0.4 expects the summary heading before any other content.
+                text = re.sub(r"\A(?:<!--.*?-->\s*)+", "", text)
                 text += "\n".join(appendix) + "\n"
             out.write_text(text, encoding="utf-8")
         subprocess.run(["mdbook", "build", work], check=True)
+        for name in ("index.html", "about.html", "license.html"):
+            require((work / "book" / name).is_file(), f"Missing rendered page {name}")
+        shutil.copy(ROOT / "LICENSE", work / "book")
         shutil.copytree(work / "book", directory)
 
 

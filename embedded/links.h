@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #ifndef GRIN_EMBEDDED_LINKS_H
 #define GRIN_EMBEDDED_LINKS_H
 #include "grin/framing.h"

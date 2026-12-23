@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 // The Python harness supplies the independent vectors. Limit each module to two pages.
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';

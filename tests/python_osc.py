@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 """Independent interop check with python-osc==1.9.3 on Linux."""
 import ctypes as c
 import os

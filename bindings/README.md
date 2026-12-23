@@ -1,4 +1,5 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # GRIN scalar binding experiment
 
@@ -7,6 +8,9 @@ exported from the C++ demonstration before the first write. The generated
 [control reference](generated/mixer.md) and four language interfaces use
 that same declaration. No generator or dynamic runtime is needed by the
 portable C++ library.
+
+The generated files include the [MIT license](../LICENSE) for GRIN's
+templates. The input catalogue stays under its owner's terms.
 
 From the GRIN root, run
 

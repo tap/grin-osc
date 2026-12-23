@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 """Bounded freestanding probe matrix. Run with ziglang 0.13.0, pyelftools 0.32 and unicorn 2.1.4."""
 import argparse
 import csv

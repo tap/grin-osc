@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 """Build the board host and Pi bridge. Use real Linux tty and TCP paths."""
 import argparse
 from contextlib import ExitStack

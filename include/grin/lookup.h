@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #ifndef GRIN_LOOKUP_H
 #define GRIN_LOOKUP_H
 #include "grin/interface.h"

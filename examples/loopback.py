@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 """A loopback-only controller, bridge and simulated device. No external services."""
 import argparse
 import asyncio

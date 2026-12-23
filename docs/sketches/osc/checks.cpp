@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #include <initializer_list>
 #include "delivery.h"
 #include <cassert>

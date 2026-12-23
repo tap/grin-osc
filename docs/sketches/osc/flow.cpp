@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #include "surface.h"
 #include <cassert>
 using namespace sketch;

@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 """Reproduce with ziglang==0.13.0, unicorn==2.1.4, pyelftools==0.32."""
 import csv
 import os

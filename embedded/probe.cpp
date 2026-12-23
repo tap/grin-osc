@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 // No target startup. The harness calls probe directly with an unaligned pointer.
 #include "links.h"
 #if defined(GRIN_PREPARED) || defined(GRIN_CURSOR)

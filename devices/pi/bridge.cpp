@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 // One trusted loopback client, one exclusive CDC link, one outstanding command.
 #include <cerrno>
 #include <chrono>

@@ -1,4 +1,5 @@
 <!-- Copyright 2026 Timothy Place -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # P8 · Hosted OSCQuery and discovery
 
@@ -9,8 +10,8 @@ and multicast support. No LAN-facing interface or external peer is needed.
 
 ```sh
 python3 -m venv /tmp/p8
-/tmp/p8/bin/python -m pip install -r grin/hosted/requirements.txt
-/tmp/p8/bin/python -B -m grin.bench.hosted > /tmp/p8.csv
+/tmp/p8/bin/python -m pip install -r hosted/requirements.txt
+/tmp/p8/bin/python -B -m bench.hosted > /tmp/p8.csv
 ```
 
 This record used Linux x86-64 on a shared AMD EPYC 9V74, CPython 3.12.16,

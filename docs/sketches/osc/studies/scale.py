@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 import os, subprocess as sp, tempfile, time, resource, statistics
 from pathlib import Path
 os.chdir(Path(__file__).parent)

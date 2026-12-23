@@ -1,4 +1,5 @@
 // Copyright 2026 Timothy Place
+// SPDX-License-Identifier: MIT
 #ifndef GRIN_PICO_DEVICE_H
 #define GRIN_PICO_DEVICE_H
 #include "grin/framing.h"

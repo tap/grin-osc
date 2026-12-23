@@ -1,4 +1,5 @@
 # Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
 """Independent OSC and SLIP bytes against the host version of the board."""
 import struct
 import subprocess
