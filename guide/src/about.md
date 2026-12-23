@@ -10,8 +10,8 @@ Which sample hears the change?
 [Getting Started](start/message.md) follows the gain control from its first
 20 bytes to a sound you can hear. Five small C++17 programs build on a
 single machine. A controller and a synth exchange real Open Sound Control
-(OSC) packets in memory. Bring a compiler and CMake. You can leave the
-network and audio drivers out of the build.
+(OSC) packets in memory. Bring a compiler and CMake. The examples run
+offline without audio drivers.
 
 The [Guide](guide/packet_cost.md) starts each chapter with a plausible
 implementation, measures what it costs, and shows a working alternative.

@@ -1,10 +1,12 @@
 <!-- Copyright 2026 Timothy Place -->
 <!-- SPDX-License-Identifier: MIT -->
 
-# GRIN · feasibility record, 22 December 2026
+# GRIN · feasibility studies
 
-These are historical design experiments. For the current library's
-measurements, see the [performance report](../../../../bench/README.md).
+The catalogue and routing experiments date from 22 December 2026. The
+standalone virtual clock study was added on 23 December 2026. For current
+library measurements, see the [performance report](../../../../bench/README.md).
+
 Run the experiments from the GRIN root with absolute paths. The full driver
 requires Linux, GCC, GNU binutils, Python 3, Matplotlib, loopback and a checkout
 of [OscTap at 7645f75](https://github.com/tap/OscTap/tree/7645f752f707060adcf535af9da6034395dfda24).
@@ -17,13 +19,15 @@ LeakSanitizer is disabled because of runner tracing. ASan and fatal UBSan apply
 to the original codec checks and wire review as specified by their scripts.
 This is not a TSan run. The driver fails without the comparator. It reruns
 the [original battery](../README.md), all three reviewer programs and these
-studies. Run the following separately to isolate results.
+studies. The notebook calls both the clock and bridge checks. Run the
+individual commands below from this directory.
 
 | Study | Command from this directory | Result on GCC 14.2 x86-64 Linux |
 |---|---|---|
 | Catalogue | python3 scale.py | [21 configurations](scale.csv), repeated with the same section sizes |
 | Finite alternatives | python3 alternatives.py | 10,200 matches and 4,096 scheduling traces |
 | Framing and bridge | python3 bridge.py | 81 stream splits, 4 invalid sizes, SLIP recovery, colliding IDs, stale and duplicate responses, UDP round trip and TCP loopback passed |
+| [Virtual clock](timing.py) | python3 timing.py | 39 losses, 889 deferrals and 3,801 deliveries with matching positions across three partitions |
 | [MyST notebook](study.md) | python3 cells.py | All four Python cells executed including both chart renders. MyST publishing untested. |
 
 ### Catalogue and code generation
@@ -67,17 +71,27 @@ offline sorting. An arrival FIFO delays 11,684 items across 4,012 traces.
 This exposes head-of-line blocking under arbitrary dates. It says nothing
 about FIFO performance on an already ordered stream.
 
-The notebook checks mapping error over a virtual minute. It models 48 kHz with +50 ppm error and 64 events per second.
-Worst absolute mapping error falls from 144 to 3 frames with perfect one-second
-anchors. A separate historical experiment used true deadlines with seeded
-jitter and every 97th event removed. Of 3,840 events, 39 are lost, 716 miss the plan
-cutoff and all 3,801 survivors have identical applied positions across three
-partitions. The offline sort assumes availability of all arrivals. The model
-checks the unaligned-window counterexample. It does not measure wake-up time.
+### Virtual clock and delivery
 
-A historical two-thread stress run transferred 100,000 groups with 100 stale
-epochs. This driver does not reproduce that queue run or the jitter study.
-Neither result establishes a live deadline.
+The [clock model](timing.py) runs for one virtual minute at 48 kHz with a
++50 ppm error. It measures 64 dates per second, including the final second
+boundary. With ceiling rounding, maximum absolute mapping error falls from
+144 to 3 frames when the model receives a perfect anchor every second.
+
+To isolate admission from mapping error, schedule at the true deadlines.
+Drop every 97th event. For each survivor, add 0–128 frames of seeded jitter
+to an arrival 192 frames early. A 64-frame plan must be ready before the
+first call that could intersect it. The call [1,65) already needs the plan
+for [64,128), so even a change due at 127 must arrive by frame 1. The model
+moves missed events to the first frame of the next available plan.
+
+Of 3,840 events, 39 are lost and 889 miss their initial cutoff. For all
+3,801 survivors, three block partitions reproduce the same applied frame
+and sequence pairs as an offline sort. This simulation assumes all arrivals
+are known and measures neither wake-up time nor concurrent handoff costs.
+
+### Bridge
+
 The bridge is a hosted Python model with a single fixed request shape and
 explicit fakes for the serial peers. A real protected session, platform
 adapters and simultaneous hardware participants remain unverified.

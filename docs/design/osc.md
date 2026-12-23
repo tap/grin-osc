@@ -8,10 +8,11 @@ S4 may begin. Target budgets require separate approval before S4 acceptance.
 The [post-audit decisions](osc/decisions.md#post-audit-acceptance) resolve the
 policy questions. Verification of each finding remains a stage gate.
 
-GRIN is a fresh implementation of OSC
-and a language for describing controllable systems. A single declaration can
-serve both sides of a conversation. A packet-only caller needs neither role.
-See the [public API](../../README.md) and [Guide](../../guide/src/SUMMARY.md) for current usage.
+GRIN is a fresh implementation of OSC and a language for describing
+controllable systems. A single declaration can serve both sides of a
+conversation. A packet-only caller needs neither role. This document records
+the experiments that informed the design. For current usage, see the
+[public API](../../README.md) and [Guide](../../guide/src/SUMMARY.md).
 
 | Start here | Purpose |
 |---|---|
@@ -56,10 +57,9 @@ control or bind it safely to a processing parameter.
 
 **Recommendation.** Continue with both approaches. Measure code growth at 1,
 8, 32 and 128 methods before choosing between specialized comparisons and a
-table interpreter. Keep the codec usable without an audio dependency. Revisit
-placement after the audio adapter and a second, non-audio user build from the
-same public interface. The working hypothesis is a standalone codec
-that leaves integration to each application.
+table interpreter. Keep the codec usable without an audio dependency.
+Exercise the same public interface with an audio application and a
+packet monitor. Each application owns its bindings to external systems.
 
 ## 2. Scope and authority
 
@@ -145,8 +145,8 @@ float word alone grants no permission to change DSP state.
    Its delivery subset accepts only a flat bundle of one to four changes.
    Until a bounded packet envelope or reservation protocol exists, reject
    multi-group delivery. A sequence of successful pushes cannot be rolled back.
-3. Record arrival on the destination's frame clock. For timetag 1 use
-   the supplied arrival frame. For absolute dates the integrator must supply
+3. Record arrival on the destination's frame clock. For timetag 1 the
+   sketch uses that frame directly. For absolute dates the integrator supplies
    a synchronized pair of NTP timestamp and frame, rate, era and freshness.
    The probe takes a common frame for arrival and anchor. Compute
    `ceil((stamp - anchor) * rate / 2^32)` in unsigned integers and add it
@@ -156,8 +156,8 @@ float word alone grants no permission to change DSP state.
    ambiguous eras and stale anchors. The probe assumes a valid era and anchor.
    A production policy must account for clock drift, transport latency, rate
    changes, reset and wrap. A frame clock by itself cannot synchronize NTP.
-4. Publish a trivially copyable group by value with one queue push
-   per source. Count full-queue drops. Never pass views. A mailbox suits
+4. Publish a trivially copyable group by value with one push to
+   the source's queue. Count full-queue drops. Never pass views. A mailbox suits
    independent latest-value controls only. An ordered FIFO with a future head
    can strand an earlier date. Transfer available groups to a local sorted
    calendar at block entry, with a fixed intake limit and explicit drops on
@@ -170,8 +170,8 @@ float word alone grants no permission to change DSP state.
    apply every change in the group consecutively and resume there. Ensure
    stage block constraints and ramp semantics hold. The probe emits offsets,
    with no real queue, thread or DSP execution. Compare against rendering
-   one frame at a time for every partition of short buffers before proposing
-   reuse of MIDI playback. No change to MIDI or queue semantics is assumed.
+   one frame at a time for every partition of short buffers. In a mixed
+   system, check that adding OSC leaves MIDI-only traces unchanged.
 
 ## 6. Review outcome
 

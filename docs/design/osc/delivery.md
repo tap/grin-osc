@@ -64,12 +64,13 @@ unwanted I/O, hidden constructors, exception/RTTI dependencies, software float
 helpers and audio symbols in codec-only builds. Any unresolved call-path bound
 blocks a hard real-time claim.
 
-For each target, retain machine-readable raw results, tool versions, source revisions,
-compiler options and commands. Distinguish emulated instructions from elapsed
-hardware cycles. Set per-target ceilings and one-way count ratchets only after
-maintainer approval. Fail on missing required legs, forbidden dependencies,
-semantic regressions or exceeded ceilings. Review any changed baseline with
-a cause, alternatives and before/after evidence. Do not auto-refresh it.
+For each target, retain machine-readable raw results, tool versions, source
+revisions, compiler options and commands. Distinguish emulated instructions
+from elapsed hardware cycles. Set per-target ceilings and one-way count
+ratchets only after maintainer approval. Fail on missing required legs,
+forbidden dependencies, semantic regressions or exceeded ceilings. Review any
+changed baseline with a cause, alternatives and before/after evidence. Do not
+auto-refresh it.
 
 Run GCC, Clang and MSVC in C++17, 20 and 23 where available, strict warnings,
 CMake, waf and direct/amalgamated builds. Exercise M0/M0+, M4 soft and FPU,
@@ -96,9 +97,10 @@ Maintain separate release reports for C++ source, C ABI, wire, interface,
 behavior, resource ceilings and export schema. A compatible wire change can
 still require semantic migration. Preserve the authorship and provenance of
 independent implementations, public examples and test-only comparators.
-No OscTap source is vendored. GRIN uses MIT under [O104](decisions.md#licensing-and-provenance). Keep the breakout
-trial reversible. The protocol and interface build without DSP, hosted
-adapters are optional and each application uses public contracts only.
+No OscTap source is vendored. GRIN uses MIT under
+[O104](decisions.md#licensing-and-provenance). The protocol and interface
+build without DSP or hosted adapters. Applications bind them to their
+processing code through public interfaces only.
 
 No application framework, GUI toolkit, operating system, network stack,
 database, proprietary mandatory protocol, driver suite, plugin host, package

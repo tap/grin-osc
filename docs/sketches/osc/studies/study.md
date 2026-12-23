@@ -14,10 +14,10 @@ kernelspec:
 
 # GRIN · What does another endpoint cost?
 
-This notebook records the pre-implementation experiments. Follow the
-[reproduction instructions](README.md) for the full study.
-Run beside scale.csv after scale.py. Reproduce the original probe with
-run.sh before comparing compilers. These are host observations. The three
+This notebook combines the original catalogue measurements with a
+[virtual clock experiment](timing.py). Run it beside `scale.csv` and follow
+the [reproduction instructions](README.md) to repeat the probes before
+comparing compilers. These are host observations. The three
 algorithms accept the same fixed-width family. A binary table remains useful
 for irregular keys where division into digits cannot recover the destination.
 
@@ -49,31 +49,25 @@ saving. Repeat the compile experiment before interpreting small differences.
 ## How long is a scheduling promise valid?
 
 Here the actual rate is 50 ppm high. One model keeps the original nominal
-rate. The other receives a perfect anchor every second.
+rate. The other receives a perfect anchor every second. Separately vary arrival
+jitter and remove every 97th packet. Lost events have no execution time.
 
 ```{code-cell} python
-def actual(nominal):
-    return (nominal * 20001 + 19999) // 20000
-
-trace = []
-for sequence in range(1, 60 * 64 + 1):
-    nominal = sequence * 750
-    due = actual(nominal)
-    anchor, residual = divmod(nominal, 48000)
-    updated = actual(anchor * 48000) + residual
-    trace.append((sequence, due, nominal - due, updated - due))
-assert max(abs(x[2]) for x in trace) == 144
-assert max(abs(x[3]) for x in trace) == 3
+sim = runpy.run_path("timing.py")
+trace = list(sim["study"]())
+sim["check"](trace)
 fig, ax = plt.subplots(figsize=(9, 3), layout="constrained")
-for col, label in [(2,"Fixed anchor"),(3,"One-second anchors")]:
-    ax.plot([r[0]/64 for r in trace], [r[col] for r in trace],label=label)
+seconds = [row.sequence / 64 for row in trace]
+ax.plot(seconds, [row.fixed_error for row in trace], label="Fixed anchor")
+ax.plot(seconds, [row.updated_error for row in trace], label="One-second anchors")
 ax.set(xlabel="Elapsed seconds",ylabel="Signed frame error")
 ax.legend()
 plt.show()
 ```
 
 The periodic correction bounds drift in this idealized trace. It cannot
-repair a missed admission cutoff.
+repair the missed admission cutoffs. The partition oracle compares actual
+(delivery frame, sequence) pairs across three schedules.
 
 ## Do transport boundaries preserve the conversation?
 

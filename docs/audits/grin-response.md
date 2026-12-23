@@ -29,9 +29,9 @@ The original deliberately limited probes remain reproducible counterexamples.
 | T3 | End-to-end credits include urgent headroom. Exercise blocked reclamation. |
 | T4 | Two overlapping windows bound per-call work. Prove shortest-call deadline with concentrated splits. |
 | T5 | Swap a complete candidate and retire old state. Verify observers see no intermediate values. |
-| T6 | Quiesce before reset. Verify that the receiver rejects stale epochs. Test concurrent restart separately. |
+| T6 | Quiesce before reset. The [event tests](../../tests/events.cpp) reject stale epochs. Test concurrent restart separately. |
 | T7 | Single-owner admission fixes eligible membership. Verify ties while producers pause. |
-| T8 | Allow for two maximum calls. Test frame 127 at start 1 as described in the [scheduling review](grin-time.md). Use a separate path when sealing would delay an immediate event. |
+| T8 | Allow for two maximum calls. Test frame 127 at start 1 in the [timing study](../sketches/osc/studies/timing.py). Use a separate path when sealing would delay an immediate event. |
 | T9 | Commit reserves irrevocable credits. Seal closes membership. Test concurrent urgent arrivals before and after seal. |
 | [M1](grin-minimal.md) | Keep manual baseline and include linked runtime helpers on each target. |
 | M2 | Separate unused inclusion from instantiated feature cost. Repeat across compilation units and link modes. |

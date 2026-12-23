@@ -107,6 +107,8 @@ Frames 67 and 94. Block offsets 3 and 30. Old plan refused after reset.
 Sealing copies the plan. An application using two threads still needs a
 safe handoff and must keep that copy immutable while the reader uses it.
 The application also owns clock synchronization and NTP era selection.
-Try the [audible example](../start/schedule.md).
+Try the [audible example](../start/schedule.md). To see how edits that
+share a frame keep their order, read the [window test](../../../tests/events.cpp).
+It replays one plan across all 128 ways to divide eight frames into blocks.
 
 [Contents](../SUMMARY.md)

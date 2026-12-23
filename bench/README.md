@@ -16,7 +16,8 @@ python3 -B -m bench.hosted > /tmp/hosted.csv
 ```
 
 The first script checks identical output checksums across 62 builds and
-rejects unexpected allocation, exception and thread dependencies.
+rejects allocation, exception and thread dependencies. The only namespaced
+import allowed is the standard clock used by the harness.
 GCC 14.2.0 on x86-64 used C++17, -Os, section collection, boundary checks,
 no exceptions or RTTI, with and without LTO. Direct is a narrow manual
 implementation for the fixture only. Hybrid links separate translation

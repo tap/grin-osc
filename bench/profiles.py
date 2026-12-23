@@ -80,7 +80,19 @@ with tempfile.TemporaryDirectory() as tmp:
                     if x.startswith(".")
                 }
                 symbols = subprocess.check_output(["nm", "-uC", exe], text=True)
+                # The harness reads the clock. No other namespace should be imported.
+                imports = (
+                    line.split(None, 1)[1].split("@", 1)[0]
+                    for line in symbols.splitlines()
+                )
                 if any(
+                    "::" in name
+                    and not (
+                        name.startswith("std::chrono::")
+                        and name.endswith("::steady_clock::now()")
+                    )
+                    for name in imports
+                ) or any(
                     x in symbols
                     for x in [
                         "operator new",

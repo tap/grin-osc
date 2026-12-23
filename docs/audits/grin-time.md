@@ -32,8 +32,8 @@ adding 64 frames of latency to that arrival gets a deadline of 1064. The
 absolute example maps to 1047. Passing that as an arrival stamp would instead
 give 1111. A 64-frame intake may have already closed for 1047. Preserve the
 date, record a late application if necessary and do not add latency a second
-time. Require distinct types for arrivals and deadlines.
-Test both conversions. For mixed sources,
+time. Require distinct types for arrivals and deadlines. The
+[event tests](../../tests/events.cpp) exercise both conversions. For mixed sources,
 compare the resulting frame positions against manual splits and check that the
 MIDI-only trace is unchanged.
 

@@ -6,8 +6,9 @@
 Interview through 22 December 2026. **GRIN Reflects Interfaces Natively** is
 the approved name. O numbers refer to these interview positions. The initial
 sketch also used O numbers for experiment phases. Those phases are historical
-and replaced by the S series in [delivery](delivery.md). An agreement to investigate authorizes a comparison. It does
-not select its winner or attest implementation.
+and replaced by the S series in [delivery](delivery.md). An agreement to
+investigate authorizes a comparison. It does not select its winner or
+attest implementation.
 
 ## Scope and independence
 
@@ -135,7 +136,7 @@ not select its winner or attest implementation.
 | O90 | Derive provable static bounds and measure remaining costs. |
 | O91 | Measure P0–P8 and feature increments independently. |
 | O92 | Establish methodology first, then approve budgets and ratchets from evidence. |
-| O93 | Exercise the target matrix, including M0 class, RP2350 and big endian. Investigate Wasm. |
+| O93 | Exercise the [target matrix](delivery.md#workloads-and-regression-rules), including M0 class, RP2350 and big endian. Investigate Wasm. |
 | O94 | Classify execution properties by operation and deadline. |
 | O95 | Use explicit nonthrowing results, checks for caller misuse and optional diagnostics. |
 | O96 | Trace contracts to positive, negative, differential and adversarial verification. |
@@ -169,7 +170,7 @@ only. The individual verification obligations remain with their delivery stages.
 ## Licensing and provenance
 
 The maintainer approved these decisions on 23 December 2026, selecting MIT
-for O104a. They apply to GRIN.
+for O104a. They apply to GRIN's first-party material.
 
 | Decision | Implementation |
 |---|---|

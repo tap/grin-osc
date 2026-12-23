@@ -37,7 +37,8 @@ for reproducible builds. No release is tagged. The C ABI and exported
 catalogue each have their own version. See [compatibility](ACCEPTANCE.md#compatibility-and-release-decisions).
 
 GRIN's first-party code, examples and documentation use the [MIT License](LICENSE).
-See [provenance](PROVENANCE.md) and the [design](docs/design/osc.md).
+See [provenance](PROVENANCE.md), the [design](docs/design/osc.md) and the
+[package checks](audits/packaging.md).
 
 [Implementation and acceptance](ACCEPTANCE.md) · [Performance](bench/README.md) ·
 [Hosted adapters](hosted/README.md) · [Embedded links](embedded/README.md) ·
@@ -169,8 +170,8 @@ x86-64 host ceilings are approved.
 
 ## Packet-only API · S5 and S6
 
-Include grin/osc.h. Build src/osc.cpp. No endpoint, session, clock or network
-is required. This is a strict tagged wire profile. It does not
+Include `grin/osc.h` and compile `src/osc.cpp`. The codec works without an
+endpoint, session, clock or network. It accepts tagged packets. It does not
 infer legacy typeless arguments, resolve patterns or synchronize NTP eras.
 
 | Requirement | API and test |
@@ -241,8 +242,8 @@ grin/events.h separates an arrival from a deadline. Absolute dates use a
 caller-synchronized mapping of one unambiguous NTP era, at most eight seconds
 from the anchor and an integer rate through 192 kHz. The caller verifies the
 clock quality. Late conversion reports the current frame. Apply the configured
-late policy before submission. Immediate uses the configured latency once
-and does not require a synchronized anchor.
+late policy before submission. For an immediate message, add the configured
+latency to the arrival frame once. No synchronized anchor is required.
 
 Value-initialize window, set pending.start and pending.frames before admission,
 and let exactly one owner commit complete, self-contained trivial payloads.
@@ -255,10 +256,11 @@ Visit once for each adjacent, non-overlapping call on the consumer. A callback
 receives the within-call offset and one group. A stale epoch fails before any
 callback. The caller owns invalidation and quiescence across resets.
 
-tests/events.cpp checks 128 partitions, stable ties and reserved capacity.
-An immediate edit arriving at frame 3 with 64 frames of latency is due
-at frame 67. An absolute deadline at frame 94 stays at 94. Live clock
-capture and device timing remain open.
+The [window tests](tests/events.cpp) check all 128 partitions of eight
+frames, stable ties and reserved capacity. In the [scheduling example](guide/src/guide/time.md),
+two messages arrive at frame 3. The immediate edit uses 64 frames of
+latency and lands at frame 67. The dated edit lands at frame 94 regardless
+of the arrival latency. Run `./build/tutorial/time` to see both offsets.
 
 ## Endpoints and links · S9, S12 and S14 increments
 
@@ -288,7 +290,8 @@ Release backing storage only once pending is empty or after abort. Neither
 core component creates threads, sockets or timers.
 
 Run sh tests/battery.sh for the combined fourteen-program GCC matrix.
-Run the interoperability and linked-probe checks separately.
+The battery includes compile-time rejection tests. Run [interoperability](tests/codec.sh)
+and [linked probes](tests/run.sh) separately.
 
 ## Typed methods and the versioned C boundary
 
@@ -413,7 +416,7 @@ checks with the C boundary enabled and waf passed 26 checks.
 The direct tests use this repository's [warning settings](tools/warnings).
 Optional SDK builds and physical target qualification are separate steps.
 
-## Composite methods
+## Composite methods and grouped edits
 
 A method accepts std::tuple for an ordered record, repeat<T,N> for N
 unbracketed values and std::array<T,N> for an OSC array. These nest within
@@ -423,6 +426,14 @@ values select T or F. A zero-argument method has only a comma in its type
 string. The schema test sends two flat IDs followed by an array of two
 float/Boolean records. The battery also verifies compilation fails for a
 wrong native argument, a fifth array level and 33 tags.
+
+To change several controls at the same sample, validate them as a group
+and commit one payload. The [admission chapter](guide/src/guide/transaction.md)
+shows what to do when a group contains an invalid value. The
+[window test](tests/events.cpp) delivers gain and pan together even when
+the block boundaries change. For concurrent playback the application
+must transfer each sealed plan safely and keep it available for the
+reader's entire visit.
 
 ## Declarative spaces and admission
 

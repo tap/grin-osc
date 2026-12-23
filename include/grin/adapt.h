@@ -81,7 +81,7 @@ namespace grin {
             out = candidate;
             return true;
         }
-        // Frequency controls use a fraction of Nyquist.
+        // Map the closed interval from DC to Nyquist onto [0, 1].
         inline bool normalized_frequency(float hz, float rate, float& out) noexcept {
             if (!finite(hz) || !finite(rate) || rate <= 0.F || hz < 0.F
                 || static_cast<double>(hz) * 2.0 > static_cast<double>(rate)) {

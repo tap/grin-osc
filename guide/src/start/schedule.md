@@ -106,4 +106,8 @@ there, so a sample comparison alone would miss this one-frame error.
 The [scheduling chapter](../guide/time.md) explains the rounding.
 
 This is an offline render. The [oscillator and WAV writer](../../../tutorial/tone.h)
-belong to the example.
+belong to the example. In a live application, prepare the plan before the
+audio callback needs it. Keep it immutable until the callback finishes
+reading it.
+
+[Contents](../SUMMARY.md)

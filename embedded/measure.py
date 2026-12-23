@@ -85,11 +85,15 @@ def inspect(image):
                 "_GLOBAL__sub_I",
             )
         ), name
-        if sym["st_info"]["type"] == "STT_FUNC" and not name.startswith(
-            ("_Z", "probe")
-        ):
+        # The probe links only GRIN, local constants and memory intrinsics.
+        # The target ABI encodes nested names and const members separately.
+        if name.startswith("_ZN"):
+            assert name.startswith(("_ZN4grin", "_ZNK4grin", "_ZN12_GLOBAL__N_1")), name
+        elif sym["st_info"]["type"] == "STT_FUNC" and name != "probe":
             assert name.startswith(("mem", "__aeabi_mem")), name
             helpers.append(name)
+        elif sym["st_info"]["type"] == "STT_OBJECT":
+            assert sym["st_info"]["bind"] == "STB_LOCAL", name
     total = 0
     writable = 0
     for section in image.iter_sections():

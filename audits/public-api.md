@@ -9,7 +9,7 @@ The [ergonomics review](ergonomics.md) measures the three new C++ interfaces
 against the earlier calls and records the costs of the fixes.
 
 An independent AI reviewer exercised the C++17 public headers as a first-time
-client. The [probes](probes/observations.cpp) exercise these cases.
+client. The [probes](probes/observations.cpp) reproduce those cases.
 A second AI reviewer checked the repairs with separate
 client code. Both are internal engineering reviews.
 
@@ -71,7 +71,7 @@ slip interior_splits=19 required_bytes=20
 
 The script also runs the [periodic conversion oracle](probes/periodic.cpp).
 The [release driver](../tests/release.sh) includes this check. For compile
-failures, run the [battery](../tests/battery.sh).
+failures, the [battery](../tests/battery.sh) uses the parent warning lists.
 
 ## High priority
 

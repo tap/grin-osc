@@ -8,6 +8,7 @@
 [Design review ledger](docs/audits/grin-response.md)
 
 GRIN is a provisional implementation under the [MIT License](LICENSE).
+The [package checks](audits/packaging.md) exercise standalone consumers.
 Keep the host limits active. Deployment and release remain open.
 
 ## What was exercised
@@ -18,7 +19,7 @@ Keep the host limits active. Deployment and release remain open.
 | S5–6 | [Codec](tests/codec.sh), [traversal](tests/transaction.cpp), [fuzzing](fuzz/README.md) | 1,024 pairs each against OscTap and python-osc. Four times 100,000 coverage-guided executions and four times 40,000 deterministic cases plus seeds. Tagged profile. No universal legacy, extension or OSC 1.1 compatibility claim. |
 | S7–8 | [Composite space](tests/space.cpp), [pattern oracle](tests/stress.cpp), [index](tests/lookup.cpp) | Owned registration, duplicate rejection, 84,568 short wildcard comparisons plus set, negation, range and alternative fixtures. The independent exhaustive oracle covers only a finite alphabet and length. |
 | S9 and S14 | [Remote](tests/remote.cpp), [session](tests/session.cpp), [admission](tests/transaction.cpp) | Transport-bound scalar operations with replay and expiry, gaps, collisions and whole-group rejection. External authentication, datagram identity and larger distributed policy remain application responsibilities. |
-| S10–11 | [Event windows](tests/events.cpp) | All 128 partitions of eight frames preserve paired updates and tie order. Live synchronization and deadlines require separate verification. |
+| S10–11 | [Event windows](tests/events.cpp), [timetags](tutorial/time.cpp), [offline render](tutorial/schedule.cpp) | All 128 partitions of an eight-frame window preserve paired updates and tie order. Immediate and absolute edits land at frames 67 and 94 in the timing example. The offline render checks the exact edit frame. Live synchronization and deadlines remain application responsibilities. |
 | S12 | [Embedded links](embedded/verify.sh) | CDC, UART, SPI, lwIP-style buffer chains and shared memory tested with host drivers. DMA, cache behavior and interrupts require boards. |
 | S13 and S15 | [Hosted tests](hosted/test_hosted.py) | Ten tests including IPv4/IPv6, DNS-SD, backpressure, independent HTTP peers and WebSocket subscriptions. Scalar OSCQuery subset. Loopback only. |
 | S16 | [ABI](tests/capi.c), [generation](bindings/README.md) | C, TypeScript and Kotlin consumers passed. Rust syntax checked. A standalone Linux test invokes rustc where installed. Native Rust execution remains unverified here. |
