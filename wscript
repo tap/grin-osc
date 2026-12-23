@@ -64,5 +64,13 @@ def build(bld):
             use=["grin"],
             defines=[define],
         )
+    for source in bld.path.ant_glob("tutorial/*.cpp"):
+        bld.program(
+            target="grin_book_" + source.name[:-4],
+            features="cxx cxxprogram test",
+            source=[source],
+            use=["grin"],
+            defines=[define],
+        )
     bld.add_post_fun(waf_unit_test.summary)
     bld.add_post_fun(waf_unit_test.set_exit_code)
