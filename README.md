@@ -356,3 +356,14 @@ An isolated copy of this directory builds with CMake and with waf 2.1.4
 using configure build --checks=audit --alltests. The former passed ten
 checks with the C boundary enabled and the latter passed nine C++ checks.
 Release packaging and cross-platform certification remain open.
+
+## Composite methods
+
+A method accepts std::tuple for an ordered record, repeat<T,N> for N
+unbracketed values and std::array<T,N> for an OSC array. These nest within
+the 32-tag, four-level profile. The declaration computes exact packet size
+and expected signature, including both brackets per array. Runtime Boolean
+values select T or F. A zero-argument method has only a comma in its type
+string. The schema test sends two flat IDs followed by an array of two
+float/Boolean records. The battery also verifies compilation fails for a
+wrong native argument, a fifth array level and 33 tags.
