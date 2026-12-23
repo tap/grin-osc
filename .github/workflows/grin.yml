@@ -1,0 +1,84 @@
+# Copyright 2026 Timothy Place
+# SPDX-License-Identifier: MIT
+name: GRIN
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          repository: tap/OscTap
+          ref: 7645f752f707060adcf535af9da6034395dfda24
+          path: reference
+          persist-credentials: false
+      - name: Core, interop, sanitizers, costs, packages and simulated devices
+        working-directory: source
+        run: sh tests/portable.sh "$GITHUB_WORKSPACE/reference"
+      - name: Build and run all examples with the C boundary and both check levels
+        working-directory: source
+        run: |
+          for audit in OFF ON; do
+            cmake -S . -B "build-$audit" -DCMAKE_BUILD_TYPE=Release -DGRIN_BUILD_C_API=ON -DGRIN_AUDIT="$audit"
+            cmake --build "build-$audit" --parallel 4
+            ctest --test-dir "build-$audit" --output-on-failure --no-tests=error
+            python3 -B guide/check.py --bin-dir "build-$audit/tutorial"
+          done
+      - name: Verify the standalone waf build
+        working-directory: source
+        run: |
+          curl -fsSL https://waf.io/waf-2.1.9 -o "$RUNNER_TEMP/waf"
+          echo "e235eeac6d34f039834e355a738298416a92a17defd1b6e1eae48488ba4a6864  $RUNNER_TEMP/waf" | sha256sum -c -
+          python3 "$RUNNER_TEMP/waf" configure build --checks=audit --alltests -j4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check generated bindings and MIT notices
+        working-directory: source
+        run: |
+          python3 -B tools/check_license.py
+          python3 -B bindings/check.py
+
+  hosted:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Exercise loopback adapters and independent OSC codec
+        env:
+          NO_PROXY: localhost,127.0.0.1,::1
+        run: |
+          python3 -m venv "$RUNNER_TEMP/hosted"
+          source "$RUNNER_TEMP/hosted/bin/activate"
+          python -m pip install -r hosted/test-requirements.txt python-osc==1.9.3
+          python -B -m unittest -v hosted.test_hosted
+          python -B tests/python_osc.py
+
+  arm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Link Cortex-M probes without an SDK or physical board
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-dev
+          for cpu in cortex-m0 cortex-m4 cortex-m33 cortex-m55; do
+            CROSS_COMPILE=arm-none-eabi- TARGET_FLAGS="-mcpu=$cpu -mthumb -mfloat-abi=soft" sh bench/measure.sh
+          done
