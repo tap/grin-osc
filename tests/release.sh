@@ -14,6 +14,7 @@ sh tests/battery.sh
 sh tests/codec.sh "$reference"
 sh tests/components.sh
 sh tests/breakout.sh
+sh audits/probes/run.sh
 python3 tests/python_osc.py
 sh fuzz/run.sh smoke
 CXX="${FUZZ_CXX:-clang++}" sh fuzz/run.sh campaign
