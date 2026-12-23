@@ -1,6 +1,6 @@
 <!-- Copyright 2026 Timothy Place -->
 
-# GRIN implementation evidence · 22 December 2026
+# GRIN implementation evidence · 23 December 2026
 
 [Delivery gates](docs/design/osc/delivery.md) ·
 [Decision register](docs/design/osc/decisions.md) ·
@@ -71,6 +71,22 @@ rows in the primary embedded experiment matched the recorded CSVs. The
 periodic adapter grew in the isolated host probe. See the review for details.
 No ceiling, release status or board qualification changed.
 
+## Client API measurements · 23 December
+
+Named access flags, `get()`, `watch()`, `set(float)` and local
+`writer_for<space, slot>` are in the public C++ headers. Existing Boolean
+and generic intent calls remain supported. The [client comparison](audits/ergonomics.md)
+produced identical 124-byte streams with four extra linked text bytes for
+the combined example. The S4 cursor sizes remained 111/163/168 bytes.
+Changing the number of declared gains from 1 to 128 left the isolated
+single writer at 1,191 code and 143 read-only bytes on this host.
+
+All twelve examples, 48 excerpts, transcripts and the WAV checks passed
+under GCC 14.2 in C++17, 20 and 23 at both GRIN levels. C++17 included
+ASan and UBSan with leak detection disabled. Removing write permission,
+duplicating a leaf and supplying an integer to a float writer each
+produced the expected diagnostic.
+
 ## Implementation review and regressions
 
 Separate AI reviewers inspected the control, transport and scheduling code
@@ -98,9 +114,9 @@ original 25 design findings remain traceable in the design ledger.
 | Resources | Enforce only approved configurations. Neither emulated instructions nor average lookup time establishes a live deadline. |
 | Export | Version 1 readable and writable float declarations. [Negative fixtures](bindings/check.py) detect semantic changes despite equal wire signatures. |
 
-**O103 recommendation.** Maintain an independent build through board
-qualification. Define release ownership, version policy and a compatibility
-matrix before publishing a standalone package.
+**O103 recommendation.** The installed-consumer checks support preparing
+an independent repository before board qualification. Leave hardware
+verification as a separate delivery gate.
 
 **O104.** Licensing remains a maintainer decision. No separate license
 is granted here. No third-party implementation is vendored. Keep test
